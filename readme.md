@@ -2,7 +2,7 @@
 
 Kubernetes for beginners, and this repo holds the YAML files from the demos in my YouTube series, [Newbernetes](https://youtube.com/playlist?list=PLTVdODaaOJ90), with one folder per episode.
 
-Every demo runs on a single-node K3s cluster on openSUSE Leap, so feel free to follow along.
+Every demo runs on a single-node K3s cluster on openSUSE Leap, so feel free to follow along. 
 
 ## Episodes
 
