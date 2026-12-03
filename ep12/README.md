@@ -1,6 +1,6 @@
 # Episode 12: ConfigMaps and Secrets
 
-Two small files that show how to keep settings and passwords out of your container image.
+Two files which demonstrate how to use configmaps and secrets to keep settings and passwords out of your container image.
 
 - `config.yaml` creates the `config-demo` namespace, a ConfigMap called `web-config` (a log level and a greeting) and a Secret called `db-login` (a username and a fake password)
 - `app.yaml` runs a tiny busybox Deployment called `web` that reads both as environment variables, and the ConfigMap again as files under `/config`
