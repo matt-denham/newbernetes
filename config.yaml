@@ -1,0 +1,28 @@
+# Newbernetes · Episode 12 · ConfigMaps and Secrets
+# Part 1: a namespace, a ConfigMap for settings and a Secret for a (fake) login.
+# Apply:   kubectl apply -f config.yaml
+# Remove:  kubectl delete -f config.yaml   (deletes the namespace and everything in it)
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: config-demo
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+  namespace: config-demo
+data:
+  LOG_LEVEL: "info"
+  GREETING: "Hello from episode 12"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-login
+  namespace: config-demo
+type: Opaque
+stringData:                      # plain text here; Kubernetes stores it base64 encoded
+  DB_USER: "newbie"
+  DB_PASSWORD: "not-a-real-password"
