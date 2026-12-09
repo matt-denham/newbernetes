@@ -1,5 +1,5 @@
 # Newbernetes · Episode 13 · Health checks and resources
-# Part 2: an app that tries to use more memory than its limit allows.
+# Part 2: Demo app to attempts to exceed defined memory limits
 # Apply after web.yaml (it uses the same namespace).
 # Apply:   kubectl apply -f hungry.yaml
 # Remove:  kubectl delete -f hungry.yaml
