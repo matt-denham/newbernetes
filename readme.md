@@ -19,7 +19,8 @@ Every demo runs on a single-node K3s cluster on openSUSE Leap, so feel free to f
 | 9 | From Theory to Practice | [ep09](ep09) |
 | 10 | Storage | [ep10](ep10) |
 | 11 | StatefulSets | [ep11](ep11) |
-| 11 | ConfigMaps and Secrets | [ep12](ep12) |
+| 12 | ConfigMaps and Secrets | [ep12](ep12) |
+| 13 | Health checks and Resources | [ep13](ep13) |
 
 Episodes without files used commands typed straight into the terminal, so there's nothing to download. Each folder's README lists the commands to try the demo yourself.
 
