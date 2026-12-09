@@ -1,0 +1,62 @@
+# Newbernetes · Episode 13 · Health checks and resources
+# Part 1: an nginx web app with a readiness probe, a liveness probe,
+# and resource requests and limits.
+# Apply:   kubectl apply -f web.yaml
+# Remove:  kubectl delete -f web.yaml   (deletes the namespace and everything in it)
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: health-demo
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: health-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+          readinessProbe:            # "ready for traffic?" Not ready until /ready.html exists
+            httpGet:
+              path: /ready.html
+              port: 80
+            periodSeconds: 3
+          livenessProbe:             # "still alive?" Fails if the home page goes missing
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            failureThreshold: 2
+          resources:
+            requests:                # what the scheduler sets aside for this container
+              cpu: 50m               # 50 millicores = 5% of one CPU core
+              memory: 32Mi
+            limits:                  # the most it's allowed to use
+              cpu: 200m
+              memory: 64Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: health-demo
+spec:
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 80
