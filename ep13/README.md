@@ -1,8 +1,8 @@
 # Episode 13: Health checks and resources
 
-Two small files that show probes and resource limits in action.
+Two demo files that highlight probes and resource limits.
 
-- `web.yaml` creates the `health-demo` namespace and an nginx Deployment called `web` with a readiness probe (it looks for `/ready.html`), a liveness probe (it checks the home page), and CPU and memory requests and limits, plus a Service in front of it
+- `web.yaml` will create a `health-demo` namespace and an nginx Deployment called `web` with a readiness probe (it looks for `/ready.html`), a liveness probe (it checks the home page), and CPU and memory requests and limits, plus a Service in front of it
 - `hungry.yaml` runs a busybox Deployment called `hungry` with a 64 Mi memory limit, which tries to use about 200 MB a few seconds after it starts
 
 ▶ Watch the series: https://youtube.com/playlist?list=PLTVdODaaOJ90
