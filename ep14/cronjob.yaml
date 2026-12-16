@@ -1,0 +1,28 @@
+# Newbernetes · Episode 14 · Jobs and CronJobs
+# Part 3: a CronJob that creates a new Job every minute.
+# Apply after job.yaml (it uses the same namespace).
+# Apply:   kubectl apply -f cronjob.yaml
+# Remove:  kubectl delete -f cronjob.yaml
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: heartbeat
+  namespace: jobs-demo
+spec:
+  schedule: "* * * * *"            # every minute
+  timeZone: "America/Toronto"      # without this, the schedule uses the cluster's clock
+  concurrencyPolicy: Forbid        # skip a run if the last one is still going
+  successfulJobsHistoryLimit: 3    # keep the last 3 successful Jobs
+  failedJobsHistoryLimit: 1        # and the last failed one
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: heartbeat
+              image: busybox:1.36
+              command: ["sh", "-c"]
+              args:
+                - echo "Heartbeat from $(hostname)"   # the pod name shows which run this was
