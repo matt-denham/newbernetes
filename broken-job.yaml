@@ -1,0 +1,22 @@
+# Newbernetes · Episode 14 · Jobs and CronJobs
+# Part 2: a Job that always fails, so we can watch Kubernetes retry it and then give up.
+# Apply after job.yaml (it uses the same namespace).
+# Apply:   kubectl apply -f broken-job.yaml
+# Remove:  kubectl delete -f broken-job.yaml
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: broken
+  namespace: jobs-demo
+spec:
+  backoffLimit: 2         # 1 try + 2 retries, then the Job is marked Failed
+  template:
+    spec:
+      restartPolicy: Never   # each retry gets a brand new pod, so the failed ones stay around for their logs
+      containers:
+        - name: broken
+          image: busybox:1.36
+          command: ["sh", "-c"]
+          args:
+            - echo "Trying to reach the backup server..."; sleep 2; echo "Backup server not found"; exit 1
