@@ -21,6 +21,7 @@ Every demo runs on a single-node K3s cluster on openSUSE Leap, so feel free to f
 | 11 | StatefulSets | [ep11](ep11) |
 | 12 | ConfigMaps and Secrets | [ep12](ep12) |
 | 13 | Health checks and Resources | [ep13](ep13) |
+| 14 | Jobs and Cronjobs | [ep14](ep14) |
 
 Episodes without files used commands typed straight into the terminal, so there's nothing to download. Each folder's README lists the commands to try the demo yourself.
 
