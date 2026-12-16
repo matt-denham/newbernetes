@@ -2,8 +2,8 @@
 
 Three small files that show tasks that are meant to finish.
 
-- `job.yaml` creates the `jobs-demo` namespace and a Job called `countdown` that has to succeed 3 times, one pod at a time
-- `broken-job.yaml` runs a Job called `broken` that always fails, so you can watch Kubernetes retry it (waiting longer each time) and then give up
+- `job.yaml` creates the `jobs-demo` namespace and a Job called `countdown` which will succeed 3 times (one pod at a time)
+- `broken-job.yaml` runs a Job called `broken` designed to fail, so you can watch Kubernetes retry (waiting longer each time) before giving up
 - `cronjob.yaml` runs a CronJob called `heartbeat` that creates a new Job every minute
 
 ▶ Watch the series: https://youtube.com/playlist?list=PLTVdODaaOJ90
