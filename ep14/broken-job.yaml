@@ -1,5 +1,5 @@
 # Newbernetes · Episode 14 · Jobs and CronJobs
-# Part 2: a Job that always fails, so we can watch Kubernetes retry it and then give up.
+# Part 2: a Job designed to fail so we can watch Kubernetes retry.
 # Apply after job.yaml (it uses the same namespace).
 # Apply:   kubectl apply -f broken-job.yaml
 # Remove:  kubectl delete -f broken-job.yaml
